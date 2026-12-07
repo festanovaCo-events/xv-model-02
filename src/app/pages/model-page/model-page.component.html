@@ -1,0 +1,19 @@
+<div class="model-page">
+  <app-model-hero />
+  <app-model-events />
+  <app-model-gifts />
+  <app-model-rsvp />
+</div>
+
+<app-modal [show]="showConfirmationGuide" (close)="closeGuide()">
+  <div class="model-guide">
+    <h2 class="model-guide__title">{{ info.guide.title }}</h2>
+    <p class="model-guide__text">{{ info.guide.body }}</p>
+    <button type="button" class="model-button" (click)="openConfirmation()">
+      {{ info.guide.confirm }}
+    </button>
+    <button type="button" class="model-guide__later" (click)="closeGuide()">
+      {{ info.guide.later }}
+    </button>
+  </div>
+</app-modal>

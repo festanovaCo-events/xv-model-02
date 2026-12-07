@@ -1,0 +1,17 @@
+<div class="confirm-alert step-content">
+  <h5 class="confirm-alert__title">{{ title }}</h5>
+
+  <div class="confirm-alert__copy" *ngIf="message || secondaryMessage">
+    <p *ngIf="message" class="confirm-alert__message">{{ message }}</p>
+    <p *ngIf="secondaryMessage" class="confirm-alert__secondary">{{ secondaryMessage }}</p>
+  </div>
+
+  <div class="confirm-alert__actions">
+    <button type="button" class="confirm-alert__confirm" (click)="confirm.emit()">
+      {{ confirmLabel }}
+    </button>
+    <button type="button" class="confirm-alert__cancel" (click)="cancel.emit()">
+      {{ cancelLabel }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div *ngIf="currentStep === 'confirmation'" class="step-content confirmation-flow">
+    <h5 class="confirmation-flow__title">¿Asistes a nuestra boda?</h5>
+
+    <div class="confirmation-flow__choices">
+        <label class="confirmation-flow__choice">
+            <input type="radio" name="respuesta" [value]="true"
+                (change)="willAttend = true; onConfirmChange()"
+                [checked]="willAttend === true"
+                class="confirmation-flow__radio" />
+            <span class="confirmation-flow__option">¡Sí! Confirmo</span>
+        </label>
+
+        <label class="confirmation-flow__choice">
+            <input type="radio" name="respuesta" [value]="false"
+                (change)="willAttend = false; onConfirmChange()"
+                [checked]="willAttend === false"
+                class="confirmation-flow__radio" />
+            <span class="confirmation-flow__option">No puedo :(</span>
+        </label>
+    </div>
+</div>
+
+<app-confirm-alert
+    *ngIf="currentStep === 'decline-confirmation'"
+    title="¿Estás seguro de no asistir?"
+    message="Al confirmar que no puedes asistir, ya no podrás modificar esta decisión después."
+    secondaryMessage="¿Deseas continuar?"
+    confirmLabel="Sí, confirmo que no asistiré"
+    cancelLabel="Cancelar"
+    (confirm)="confirmDecline()"
+    (cancel)="cancelDecline()" />
+
+<app-confirm-alert
+    *ngIf="currentStep === 'partial-quotas-confirmation'"
+    title="¿Confirmar registro?"
+    [message]="partialQuotasMessage"
+    secondaryMessage="No podrás modificar esto después. ¿Deseas continuar?"
+    confirmLabel="Sí, confirmar"
+    cancelLabel="Cancelar"
+    (confirm)="confirmPartialSend()"
+    (cancel)="cancelPartialSend()" />
+
+<div *ngIf="currentStep === 'loading'" class="step-content confirmation-flow confirmation-flow--loading">
+    <div class="loading-spinner"></div>
+    <p class="confirmation-flow__loading">Cargando...</p>
+</div>
+
+<div *ngIf="currentStep === 'guests'" class="step-content confirmation-flow">
+    <div *ngIf="hostName" class="confirmation-flow__welcome">
+        <p class="confirmation-flow__welcome-name">¡Bienvenido {{ hostName }}!</p>
+        <p class="confirmation-flow__welcome-note">Ingresa tus acompañantes</p>
+    </div>
+
+    <form class="confirmation-flow__form" (ngSubmit)="confirmSend()">
+        <div class="confirmation-flow__entry" *ngIf="canAddMoreGuests">
+            <input type="text" [(ngModel)]="draftName" placeholder="Nombre del acompañante"
+                class="confirmation-flow__input" name="nombre" />
+            <button type="button" class="confirmation-flow__save" (click)="saveName()">
+                Guardar
+            </button>
+        </div>
+
+        <div class="confirmation-flow__list">
+            <p class="confirmation-flow__meta">Lista de acompañantes ({{ additionalGuests.length }}/{{ maximumAdditionalGuests }})</p>
+            <p class="confirmation-flow__meta">Máximo {{ maximumAdditionalGuests }} acompañantes.</p>
+            <ul class="confirmation-flow__guests">
+                <li *ngFor="let nombre of additionalGuests" class="confirmation-flow__guest">
+                    <p class="confirmation-flow__guest-name">{{ nombre }}</p>
+                    <button type="button" class="confirmation-flow__remove" (click)="deleteName(nombre)">
+                        Eliminar
+                    </button>
+                </li>
+            </ul>
+
+            <div *ngIf="names.length > 0" class="confirmation-flow__submit">
+                <button type="submit" class="confirmation-flow__send">Enviar</button>
+            </div>
+        </div>
+    </form>
+</div>

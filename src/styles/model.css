@@ -1,0 +1,542 @@
+/*
+ * Shell responsive alineado con wedding-model-01/02:
+ * - 100% en móvil, tope 1280px en desktop
+ * - Breakpoints: 768px (md), 1024px (lg)
+ * Personaliza tipografía/secciones del modelo debajo o en @media.
+ */
+
+html:has(.model-page) {
+  background: #ecebe6;
+}
+
+.model-page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--theme-text, #1f2a27);
+}
+
+html:has(.model-page) app-footer {
+  display: block;
+}
+
+html:has(.model-page) app-footer > footer {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* Tipografía / aire base del starter (ajusta al diseño del modelo). */
+.model-page {
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .model-page {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .model-page {
+    padding-inline: 3rem;
+  }
+}
+
+/* ---------- Resultados, modal, alertas y avisos ---------- */
+
+html:has(.model-page) {
+  --model-panel: 28rem;
+  --model-script: var(--font-cookie), cursive;
+  --model-sans: "Open Sans", sans-serif;
+}
+
+.model-rsvp app-confirmation-status,
+.model-rsvp app-declined-status,
+.model-rsvp app-error-status {
+  display: block;
+}
+
+.model-rsvp__response {
+  box-sizing: border-box;
+  width: min(100%, var(--model-panel));
+  margin-inline: auto;
+  padding: 1.7rem 1.25rem 1.45rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 1.25rem;
+  background: var(--theme-surface);
+  text-align: center;
+}
+
+.model-rsvp__kicker,
+.model-rsvp__guests-label,
+.model-rsvp__guests-count,
+.model-button,
+.model-guide__later,
+.confirm-alert__message,
+.confirm-alert__secondary,
+.confirmation-flow__option,
+.confirmation-flow__welcome-note,
+.confirmation-flow__loading,
+.confirmation-flow__meta,
+.confirmation-flow__save,
+.confirmation-flow__send,
+.confirm-alert__confirm,
+.confirm-alert__cancel {
+  font-family: var(--model-sans);
+}
+
+.model-rsvp__kicker {
+  margin: 0;
+  color: var(--theme-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.model-rsvp__title,
+.model-guide__title,
+.confirm-alert__title,
+.confirmation-flow__title,
+.confirmation-flow__welcome-name {
+  margin: 0.15rem 0 0;
+  color: var(--theme-heading);
+  font-family: var(--model-script);
+  font-size: clamp(2.15rem, 8vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.model-rsvp__text,
+.model-guide__text,
+.confirm-alert__message,
+.confirmation-flow__option,
+.confirmation-flow__welcome-note,
+.confirmation-flow__loading {
+  color: var(--theme-text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.model-rsvp__text {
+  max-width: none;
+  margin: 0.85rem 0 0;
+}
+
+.model-rsvp__guests-block {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--theme-border);
+}
+
+.model-rsvp__guests-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+}
+
+.model-rsvp__guests-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1.5px solid var(--theme-primary);
+  border-radius: 50%;
+  color: var(--theme-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.model-rsvp__guests-label {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.model-rsvp__guests,
+.confirmation-flow__guests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.model-rsvp__guest,
+.confirmation-flow__guest {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.model-rsvp__guest {
+  padding: 0.72rem 0.9rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 0.75rem;
+  background: #fff;
+  text-align: left;
+}
+
+.model-rsvp__guest + .model-rsvp__guest,
+.confirmation-flow__guest + .confirmation-flow__guest {
+  margin-top: 0.45rem;
+}
+
+.model-rsvp__guest-index {
+  flex-shrink: 0;
+  min-width: 1.4rem;
+  color: var(--theme-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.model-rsvp__guest-name,
+.confirmation-flow__guest-name {
+  flex: 1;
+  margin: 0;
+  color: var(--theme-text);
+  font-family: var(--model-sans);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-transform: capitalize;
+}
+
+.model-rsvp__error-hint {
+  max-width: 18rem;
+  margin: 0.85rem auto 0;
+  color: var(--theme-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.model-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.15rem 0.1rem;
+  text-align: center;
+}
+
+.model-guide__title {
+  margin-top: 0;
+}
+
+.model-guide__text {
+  max-width: 18rem;
+  margin: 0.75rem 0 0;
+}
+
+.model-button,
+.confirmation-flow__save,
+.confirmation-flow__send,
+.confirm-alert__confirm,
+.confirm-alert__cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 16rem;
+  margin-inline: auto;
+  padding: 0.72rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.model-button,
+.confirmation-flow__send,
+.confirm-alert__confirm {
+  border: 0;
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+.model-button:hover,
+.confirmation-flow__send:hover,
+.confirm-alert__confirm:hover {
+  background: var(--theme-primary-dark);
+}
+
+.model-guide .model-button {
+  margin-top: 1.25rem;
+}
+
+.model-guide__later {
+  margin-top: 0.85rem;
+  border: 0;
+  background: none;
+  color: var(--theme-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.model-guide__later:hover {
+  color: var(--theme-text);
+}
+
+.model-button:focus-visible,
+.model-guide__later:focus-visible,
+html:has(.model-page) app-content-confirmation-modal button:focus-visible,
+html:has(.model-page) app-confirm-alert button:focus-visible {
+  outline: 2px solid var(--theme-primary);
+  outline-offset: 3px;
+}
+
+@keyframes model-toast-in {
+  from {
+    transform: translateY(1.25rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+html:has(.model-page) #toast-container {
+  top: auto !important;
+  right: auto !important;
+  left: 50% !important;
+  bottom: max(1.15rem, env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateX(-50%);
+  width: min(var(--model-panel), calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+html:has(.model-page) #toast-container > div {
+  position: relative;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 1rem 2.1rem 1rem 1.15rem !important;
+  border: 1px solid var(--theme-border) !important;
+  border-top: 3px solid var(--theme-primary) !important;
+  border-radius: 1rem !important;
+  background: #fff !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12) !important;
+  color: var(--theme-text) !important;
+  font-family: var(--model-sans) !important;
+  text-align: center;
+  pointer-events: auto;
+  opacity: 1 !important;
+  animation: model-toast-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html:has(.model-page) #toast-container > .toast-success,
+html:has(.model-page) #toast-container > .toast-info,
+html:has(.model-page) #toast-container > .toast-error {
+  padding-left: 1.15rem !important;
+  background-image: none !important;
+}
+
+html:has(.model-page) #toast-container > .toast-success::before,
+html:has(.model-page) #toast-container > .toast-info::before,
+html:has(.model-page) #toast-container > .toast-error::before {
+  display: none !important;
+  content: none !important;
+}
+
+html:has(.model-page) #toast-container > .toast-error {
+  border-top-color: #b84a4a !important;
+}
+
+html:has(.model-page) #toast-container .toast-title {
+  display: none !important;
+}
+
+html:has(.model-page) #toast-container .toast-message {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--theme-text) !important;
+  font-family: var(--model-sans) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+html:has(.model-page) #toast-container > div .toast-close-button {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  color: var(--theme-muted) !important;
+  font-family: var(--model-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+html:has(.model-page) #toast-container > div .toast-progress {
+  height: 3px !important;
+  background-color: var(--theme-primary) !important;
+  opacity: 0.85 !important;
+}
+
+html:has(.model-page) #toast-container > .toast-error .toast-progress {
+  background-color: #b84a4a !important;
+}
+
+html:has(.model-page) app-modal > div.fixed {
+  background: var(--theme-overlay) !important;
+  backdrop-filter: blur(6px);
+}
+
+html:has(.model-page) app-modal > div.fixed > div {
+  padding: 2.75rem 1.5rem 1.6rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 1.35rem !important;
+  background: #fff !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+  color: var(--theme-text);
+  font-family: var(--model-sans);
+}
+
+html:has(.model-page) app-modal > div.fixed > div > button {
+  color: var(--theme-muted) !important;
+}
+
+html:has(.model-page) app-modal > div.fixed > div > button:hover {
+  color: var(--theme-text) !important;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow,
+html:has(.model-page) app-confirm-alert .confirm-alert {
+  text-align: center;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__radio {
+  accent-color: var(--theme-primary);
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow--loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 2.4rem 0;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__welcome {
+  margin-bottom: 1rem;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__welcome-note,
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__loading {
+  margin: 0.35rem 0 0;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__form,
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__entry,
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__list,
+html:has(.model-page) app-confirm-alert .confirm-alert__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+html:has(.model-page) app-confirm-alert .confirm-alert__actions {
+  align-items: center;
+  gap: 0.75rem;
+}
+
+html:has(.model-page) app-confirm-alert .confirm-alert__copy {
+  margin: 1.15rem 0 1.4rem;
+}
+
+html:has(.model-page) app-confirm-alert .confirm-alert__message,
+html:has(.model-page) app-confirm-alert .confirm-alert__secondary {
+  margin: 0;
+}
+
+html:has(.model-page) app-confirm-alert .confirm-alert__secondary {
+  margin-top: 0.55rem;
+  color: var(--theme-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 0.75rem;
+  outline: none;
+  background: #fff;
+  color: var(--theme-text);
+  font-family: var(--model-sans);
+  font-size: 0.92rem;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__input:focus {
+  border-color: var(--theme-primary);
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__meta {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: 0.78rem;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__guest {
+  justify-content: space-between;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__remove {
+  border: 0;
+  background: none;
+  color: var(--theme-primary);
+  font-family: var(--model-sans);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__submit {
+  margin-top: 0.45rem;
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__save,
+html:has(.model-page) app-confirm-alert .confirm-alert__cancel {
+  border: 1px solid var(--theme-primary);
+  background: #fff;
+  color: var(--theme-text);
+}
+
+html:has(.model-page) app-content-confirmation-modal .confirmation-flow__save:hover,
+html:has(.model-page) app-confirm-alert .confirm-alert__cancel:hover {
+  background: var(--theme-primary);
+  color: #fff;
+}
+
+html:has(.model-page) app-content-confirmation-modal .loading-spinner {
+  margin: 0;
+  border-color: var(--theme-primary-light);
+  border-top-color: var(--theme-primary);
+  box-shadow: none;
+}

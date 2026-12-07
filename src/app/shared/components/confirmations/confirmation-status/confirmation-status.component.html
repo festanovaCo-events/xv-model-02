@@ -1,0 +1,21 @@
+<article class="model-rsvp__response" aria-live="polite">
+  <p class="model-rsvp__kicker">{{ content.kicker }}</p>
+  <h2 class="model-rsvp__title">{{ content.title }}</h2>
+  <p class="model-rsvp__text">{{ content.text }}</p>
+  @if (confirmedGuestNames.length > 0) {
+    <div class="model-rsvp__guests-block">
+      <div class="model-rsvp__guests-head">
+        <span class="model-rsvp__guests-count" aria-hidden="true">{{ confirmedGuestNames.length }}</span>
+        <p class="model-rsvp__guests-label">{{ content.guestsLabel }}</p>
+      </div>
+      <ul class="model-rsvp__guests" role="list">
+        @for (name of confirmedGuestNames; track name; let i = $index) {
+          <li class="model-rsvp__guest">
+            <span class="model-rsvp__guest-index" aria-hidden="true">{{ guestIndex(i + 1) }}</span>
+            <span class="model-rsvp__guest-name">{{ name }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</article>
