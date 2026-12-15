@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
-import { MODEL_INFO } from '../../../constants/model-info';
+import { MODEL_02_INFO } from '../../../constants/m02-info';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
 import { FooterComponent } from '../../components/common/footer/footer.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
@@ -23,7 +23,7 @@ import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadli
 })
 export class WeddingExpiredPageComponent implements OnInit {
   readonly copy = INVITATION_MESSAGES.expired;
-  readonly celebrantName = MODEL_INFO.hero.name;
+  readonly celebrantName = MODEL_02_INFO.hero.name;
   readonly deadline = WEDDING_INFO.confirmation.deadlineLabel;
   readonly inviteeName$ = inject(InvitationStateService).hostName$.pipe(
     map((name) => name?.split(' ')[0] || INVITATION_MESSAGES.guestFallback),

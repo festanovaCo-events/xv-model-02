@@ -1,7 +1,7 @@
 import { WEDDING_INFO } from '../shared/constants/wedding-info';
 import type { CountdownUnit } from '../shared/utils/countdown';
 
-export const MODEL_INFO = {
+export const MODEL_02_INFO = {
   hero: {
     name: 'Ximena',
     script: 'Mis',

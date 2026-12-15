@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { MODEL_INFO } from '../../constants/model-info';
+import { MODEL_02_INFO } from '../../constants/m02-info';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
 import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
@@ -24,7 +24,7 @@ interface RsvpView {
 }
 
 @Component({
-  selector: 'app-model-rsvp',
+  selector: 'app-m02-rsvp',
   standalone: true,
   imports: [
     CommonModule,
@@ -33,11 +33,11 @@ interface RsvpView {
     DeclinedStatusComponent,
     ErrorStatusComponent,
   ],
-  templateUrl: './model-rsvp.component.html',
+  templateUrl: './m02-rsvp.component.html',
 })
-export class ModelRsvpComponent implements OnInit {
-  readonly info = MODEL_INFO.rsvp;
-  readonly flourish = MODEL_INFO.scene.flourish;
+export class M02RsvpComponent implements OnInit {
+  readonly info = MODEL_02_INFO.rsvp;
+  readonly flourish = MODEL_02_INFO.scene.flourish;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;

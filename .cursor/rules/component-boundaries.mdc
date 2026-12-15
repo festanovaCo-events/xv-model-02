@@ -11,25 +11,25 @@ Un archivo de componente (`src/app/components/`, `src/app/shared/components/`) e
 ## Dónde va cada cosa
 
 - Interfaces y tipos compartidos: `src/app/shared/interfaces/`. Si el tipo solo describe el copy del modelo, vive junto a ese copy en `src/app/constants/`.
-- Constantes (números, claves, límites) y copy: `src/app/constants/model-info.ts` y `src/app/shared/constants/`. El componente las recibe o las importa; no las declara.
+- Constantes (números, claves, límites) y copy: `src/app/constants/m02-info.ts` y `src/app/shared/constants/`. El componente las recibe o las importa; no las declara.
 - Utilidades (funciones puras, mapeos, formato): `src/app/shared/utils/`. Reglas de dominio: `src/app/shared/domain/`.
 - Rutas de API, mensajes e identidad del modelo: `src/app/shared/constants/`. No se reescriben dentro del componente.
 - No añadas código nuevo bajo `src/app/features/`.
 
 ## Magic strings
 
-Un texto de UI, un tope de cupos, una ruta de API o una clave de almacenamiento salen de `MODEL_INFO`, `WEDDING_INFO` o el módulo de constantes que ya los define. Una clase `model-*` no es un magic string.
+Un texto de UI, un tope de cupos, una ruta de API o una clave de almacenamiento salen de `MODEL_02_INFO`, `WEDDING_INFO` o el módulo de constantes que ya los define. Una clase `m02-*` no es un magic string.
 
 ## Sin barrels
 
 No crees `index.ts` que reexporte la carpeta. Importa el archivo que define el símbolo:
 
 ```ts
-import { ModelHeroComponent } from '../hero/model-hero.component';
+import { M02HeroComponent } from '../hero/m02-hero.component';
 ```
 
 ```ts
-import { ModelHeroComponent } from '../hero';
+import { M02HeroComponent } from '../hero';
 ```
 
 ## Ejemplo
@@ -49,16 +49,16 @@ export class CardComponent {
 Eso vive al lado y el componente solo lo usa:
 
 ```ts
-import { MODEL_INFO } from '../../constants/model-info';
+import { MODEL_02_INFO } from '../../constants/m02-info';
 import type { CardView } from '../../shared/interfaces/card.interface';
 import { labelOf } from '../../shared/utils/label';
 
 export class CardComponent {
-  readonly message = MODEL_INFO.hero.title;
+  readonly message = MODEL_02_INFO.hero.name;
   label(view: CardView) { return labelOf(view.title); }
 }
 ```
 
-## Al partir de esta plantilla
+## En este modelo
 
-Estos nombres son los de la plantilla: `MODEL_INFO`, `model-info.ts`, `ModelHeroComponent`, clases `model-*`. El modelo que salga de aquí los sustituye por los suyos y añade las secciones que su diseño tenga. No dejes los nombres de la plantilla si el código ya no los usa.
+Los archivos de sección usan el prefijo `m02`: `M02HeroComponent`, `m02-hero.component.ts` y clases `m02-*`. El copy sigue en `MODEL_02_INFO` y `m02-info.ts`. Los estilos viven en `src/styles/model-02.css`. Cada sección nueva del diseño entra como un componente `m02` que solo pinta.

@@ -7,7 +7,7 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { MODEL_INFO } from '../../../../../constants/model-info';
+import { MODEL_02_INFO } from '../../../../../constants/m02-info';
 import { WEDDING_INFO } from '../../../../constants/wedding-info';
 
 type LetterPhase = 'sealed' | 'open';
@@ -48,7 +48,7 @@ export class EntranceLetterComponent {
   @Input() ready = false;
   @Output() accept = new EventEmitter<boolean>();
 
-  readonly welcome = MODEL_INFO.entrance.welcome;
+  readonly welcome = MODEL_02_INFO.entrance.welcome;
 
   phase: LetterPhase = 'sealed';
   nudge: NudgeState = 'idle';

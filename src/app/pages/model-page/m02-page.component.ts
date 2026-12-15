@@ -4,12 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
 import { catchError, filter, switchMap } from 'rxjs/operators';
-import { MODEL_INFO } from '../../constants/model-info';
-import { ModelHeroComponent } from '../../components/hero/model-hero.component';
-import { ModelEventsComponent } from '../../components/events/model-events.component';
-import { ModelMomentComponent } from '../../components/moment/model-moment.component';
-import { ModelGiftsComponent } from '../../components/gifts/model-gifts.component';
-import { ModelRsvpComponent } from '../../components/rsvp/model-rsvp.component';
+import { MODEL_02_INFO } from '../../constants/m02-info';
+import { M02HeroComponent } from '../../components/hero/m02-hero.component';
+import { M02EventsComponent } from '../../components/events/m02-events.component';
+import { M02MomentComponent } from '../../components/moment/m02-moment.component';
+import { M02GiftsComponent } from '../../components/gifts/m02-gifts.component';
+import { M02RsvpComponent } from '../../components/rsvp/m02-rsvp.component';
 import { ModalComponent } from '../../shared/components/common/modal/modal.component';
 import { ConfirmationGuideStore } from '../../shared/services/confirmation-guide.store';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
@@ -18,21 +18,21 @@ import { InvitationInfoResponse, hasResponded } from '../../shared/interfaces/in
 import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation-deadline';
 
 @Component({
-  selector: 'app-model-page',
+  selector: 'app-m02-page',
   standalone: true,
   imports: [
     CommonModule,
-    ModelHeroComponent,
-    ModelEventsComponent,
-    ModelMomentComponent,
-    ModelGiftsComponent,
-    ModelRsvpComponent,
+    M02HeroComponent,
+    M02EventsComponent,
+    M02MomentComponent,
+    M02GiftsComponent,
+    M02RsvpComponent,
     ModalComponent,
   ],
-  templateUrl: './model-page.component.html',
+  templateUrl: './m02-page.component.html',
 })
-export class ModelPageComponent implements OnInit {
-  readonly info = MODEL_INFO;
+export class M02PageComponent implements OnInit {
+  readonly info = MODEL_02_INFO;
   showConfirmationGuide = false;
 
   private readonly destroyRef = inject(DestroyRef);

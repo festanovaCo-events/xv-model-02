@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { MODEL_INFO } from '../../constants/model-info';
+import { MODEL_02_INFO } from '../../constants/m02-info';
 import { DRESS_CODE_ICON, timelineIcon } from '../../shared/constants/timeline-icons';
 import { buildInvitationTimeline } from '../../shared/utils/invitation-timeline';
 
 @Component({
-  selector: 'app-model-events',
+  selector: 'app-m02-events',
   standalone: true,
   imports: [HugeiconsIconComponent],
-  templateUrl: './model-events.component.html',
+  templateUrl: './m02-events.component.html',
 })
-export class ModelEventsComponent {
+export class M02EventsComponent {
   readonly stops = buildInvitationTimeline();
-  readonly locationLabel = MODEL_INFO.timeline.locationLabel;
-  readonly dressCode = MODEL_INFO.dressCode;
+  readonly locationLabel = MODEL_02_INFO.timeline.locationLabel;
+  readonly dressCode = MODEL_02_INFO.dressCode;
   readonly dressIcon = DRESS_CODE_ICON;
   readonly iconFor = timelineIcon;
 }
