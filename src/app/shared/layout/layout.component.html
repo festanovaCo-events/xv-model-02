@@ -5,16 +5,13 @@
 <app-entrance-letter
   *ngIf="showsLetterEntrance"
   [ready]="!isLoading"
-  [husbandName]="weddingInfo.couple.husbandName"
-  [wifeName]="weddingInfo.couple.wifeName"
   (accept)="onAccept($event)"
 ></app-entrance-letter>
 
 <!-- Modal de bienvenida: aparece cuando termina el loader, desaparece al aceptar -->
 <div *ngIf="showsHeartWelcome"
-  class="fixed inset-0 bg-primary/70 backdrop-blur-sm flex items-center justify-center z-9999"
-  (click)="triggerBounce()">
-  <div class="text-center p-4 app-animated app-slide-in-down" #modalContent (click)="$event.stopPropagation()">
+  class="fixed inset-0 bg-primary/70 backdrop-blur-sm flex items-center justify-center z-9999">
+  <div class="text-center p-4">
     <div class="flex flex-col mb-[25px]">
       <h1 class="text-[38px] leading-10 md:text-[55px] md:leading-[50px] mb-4 text-white w-full">
         Bienvenidos a la invitación de<br />{{ weddingInfo.couple.husbandName }} y {{ weddingInfo.couple.wifeName }}

@@ -1,7 +1,6 @@
 import {
   Component,
   DestroyRef,
-  ElementRef,
   OnInit,
   ViewChild,
   inject,
@@ -43,7 +42,6 @@ const SPLASH_PAUSE_DELAY_MS = 300;
   ],
 })
 export class LayoutComponent implements OnInit {
-  @ViewChild('modalContent', { static: false }) modalContent!: ElementRef;
   @ViewChild(SplashMusicComponent) splashComp!: SplashMusicComponent;
 
   isLoading = true;
@@ -129,17 +127,6 @@ export class LayoutComponent implements OnInit {
     }
 
     this.splashComp.pauseAnimation();
-  }
-
-  triggerBounce(): void {
-    const el = this.modalContent?.nativeElement as HTMLElement | undefined;
-    if (!el) {
-      return;
-    }
-
-    el.classList.remove('app-pulse', 'app-slide-in-down');
-    void el.offsetWidth;
-    el.classList.add('app-pulse');
   }
 
   private settleInitialLoader(): void {

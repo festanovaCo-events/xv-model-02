@@ -7,6 +7,7 @@ import { catchError, filter, switchMap } from 'rxjs/operators';
 import { MODEL_INFO } from '../../constants/model-info';
 import { ModelHeroComponent } from '../../components/hero/model-hero.component';
 import { ModelEventsComponent } from '../../components/events/model-events.component';
+import { ModelMomentComponent } from '../../components/moment/model-moment.component';
 import { ModelGiftsComponent } from '../../components/gifts/model-gifts.component';
 import { ModelRsvpComponent } from '../../components/rsvp/model-rsvp.component';
 import { ModalComponent } from '../../shared/components/common/modal/modal.component';
@@ -23,6 +24,7 @@ import { shouldShowExpiredInvitationPage } from '../../shared/utils/confirmation
     CommonModule,
     ModelHeroComponent,
     ModelEventsComponent,
+    ModelMomentComponent,
     ModelGiftsComponent,
     ModelRsvpComponent,
     ModalComponent,

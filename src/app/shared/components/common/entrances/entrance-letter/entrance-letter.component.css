@@ -6,7 +6,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: var(--theme-primary, #0b2e2a);
+  background: #c9a15a;
 }
 
 .curtain {
@@ -30,9 +30,10 @@
   gap: 10px;
   padding: 28px 24px 36px;
   text-align: center;
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 20%, rgba(201, 168, 76, 0.12), transparent 70%),
-    var(--theme-primary, #0b2e2a);
+  background-color: #c9a15a;
+  background-image:
+    radial-gradient(ellipse 70% 46% at 50% 0%, rgba(255, 248, 226, 0.38), transparent 68%),
+    linear-gradient(165deg, #e4c888 0%, #c9a15a 46%, #b08a42 100%);
   opacity: 0;
   transform: scale(0.96);
   transition:
@@ -45,86 +46,41 @@
   transform: none;
 }
 
-.reveal-crest {
-  position: relative;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 6px;
-  display: grid;
-  place-items: center;
-}
-
-.reveal-crest img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.reveal-crest span {
-  position: relative;
-  z-index: 1;
-  color: var(--theme-accent, #c9a84c);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 18px;
-  letter-spacing: 0.08em;
-}
-
 .reveal-kicker {
   margin: 0;
-  color: rgba(247, 243, 235, 0.72);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.34em;
+  color: #fffaf4;
+  font-family: var(--m02-display, "Bodoni Moda", Didot, serif);
+  font-size: clamp(1.65rem, 6vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+  text-indent: 0.16em;
   text-transform: uppercase;
-}
-
-.reveal-names {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-  line-height: 0.92;
-}
-
-.name,
-.ampersand {
-  font-family: Georgia, 'Times New Roman', serif;
-  color: var(--theme-accent, #c9a84c);
-}
-
-.name {
-  font-size: 42px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ampersand {
-  font-family: 'Great Vibes', cursive;
-  font-size: 28px;
-  margin: 2px 0;
 }
 
 .reveal-rule {
-  width: 64px;
+  width: 4rem;
   height: 1px;
-  margin: 4px 0;
-  background: var(--theme-accent, #c9a84c);
+  margin: 0.35rem 0;
+  background: rgba(255, 250, 244, 0.72);
 }
 
 .reveal-date {
   margin: 0;
-  color: #f7f3eb;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
+  color: #fffaf4;
+  font-family: var(--m02-serif, "Cormorant Garamond", serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
 }
 
 .reveal-note {
-  margin: 10px 0 0;
-  max-width: 280px;
-  color: rgba(247, 243, 235, 0.78);
-  font-size: 14px;
+  margin: 0.65rem 0 0;
+  max-width: 18rem;
+  color: rgba(255, 250, 244, 0.88);
+  font-family: var(--m02-serif, "Cormorant Garamond", serif);
+  font-size: 1.15rem;
+  font-weight: 400;
   line-height: 1.45;
 }
 
@@ -133,7 +89,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: var(--theme-primary, #0b2e2a);
+  background: #c9a15a;
 }
 
 .panel {
@@ -311,29 +267,32 @@
 }
 
 .enter-button {
-  border: 1px solid var(--theme-accent, #c9a84c);
-  border-radius: 4px;
-  background: var(--theme-accent, #c9a84c);
-  color: var(--theme-primary-dark, #071f1c);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  background: #fffaf4;
+  color: var(--m02-gold-deep, #a6853d);
+  font-family: var(--m02-serif, "Cormorant Garamond", serif);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  padding: 0.72rem 1.6rem;
   cursor: pointer;
 }
 
 .enter-button--ghost {
+  border: 1px solid rgba(255, 250, 244, 0.85);
   background: transparent;
-  color: #f7f3eb;
+  color: #fffaf4;
 }
 
 .enter-button:hover {
-  background: #d4b65c;
-  color: #071f1c;
+  background: #fffaf4;
+  color: var(--m02-gold-deep, #a6853d);
 }
 
 .enter-button:focus-visible {
-  outline: 2px solid #f7f3eb;
+  outline: 2px solid #fffaf4;
   outline-offset: 3px;
 }
 
@@ -353,6 +312,43 @@
   }
 }
 
+@media (max-width: 380px) {
+  .curtain {
+    --seal-size: 148px;
+  }
+
+  .reveal {
+    gap: 8px;
+    padding: 20px 16px 28px;
+  }
+
+  .reveal-kicker {
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+  }
+
+  .reveal-date,
+  .reveal-note {
+    font-size: 1rem;
+  }
+
+  .panel-corner {
+    width: clamp(84px, 28vw, 140px);
+  }
+
+  .tap {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+  }
+
+  .enter-button {
+    max-width: 100%;
+    font-size: 0.82rem;
+    padding: 0.6rem 1.1rem;
+  }
+}
+
 @media (min-width: 768px) {
   .curtain {
     --seal-size: 228px;
@@ -365,10 +361,6 @@
   .actions {
     flex-direction: row;
     justify-content: center;
-  }
-
-  .name {
-    font-size: 56px;
   }
 }
 

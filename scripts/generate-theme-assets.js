@@ -1,11 +1,10 @@
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 
-const DEFAULT_SVG_FILES = ['images/decoration.svg'];
+const DEFAULT_SVG_FILES = [];
 
 const DEFAULT_LOTTIE_FILES = [
   'animations/heart.json',
-  'animations/heart_pulse.json',
   'animations/music.json',
 ];
 

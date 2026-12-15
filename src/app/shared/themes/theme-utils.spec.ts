@@ -11,6 +11,5 @@ describe('theme utilities', () => {
     expect(properties['--theme-card-heading']).toBe(ACTIVE_THEME.palette.cardHeading);
     expect(properties['--theme-heading']).toBe(ACTIVE_THEME.palette.heading);
     expect(properties['--theme-surface']).toBe(ACTIVE_THEME.palette.surface);
-    expect(properties['--theme-decoration']).toContain(ACTIVE_THEME.assets.decoration);
   });
 });

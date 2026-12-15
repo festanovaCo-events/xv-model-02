@@ -1,18 +1,53 @@
 import { WEDDING_INFO } from '../shared/constants/wedding-info';
-import { ACTIVE_THEME } from '../shared/themes/active-theme';
+import type { CountdownUnit } from '../shared/utils/countdown';
 
 export const MODEL_INFO = {
   hero: {
-    title: WEDDING_INFO.couple.fullName,
-    date: WEDDING_INFO.dates.bannerDate,
-    quote: WEDDING_INFO.quote.text,
+    name: 'Ximena',
+    script: 'Mis',
+    numeral: 'XV',
+    portrait: WEDDING_INFO.assets.bannerImage,
+    playLabel: 'Reproducir música',
+    pauseLabel: 'Pausar música',
   },
-  decoration: ACTIVE_THEME.assets.decoration,
+  scene: {
+    flourish: 'assets/images/florals/flourish.png',
+  },
+  entrance: {
+    welcome: 'Bienvenida Ximena',
+  },
+  invitation: {
+    blessing: 'Con la bendición de Dios\ny en compañía de mis padres:',
+    parents: 'Maria González y Juan Pérez',
+    honor: 'Tengo el honor de invitarlos a',
+    mark: 'Mis XV años',
+  },
+  timeline: {
+    locationLabel: 'Ver ubicación',
+  },
+  dressCode: {
+    title: 'Código de Vestimenta',
+    style: 'Formal',
+    note: 'Se reserva color rosa exclusivo para la quinceañera',
+  },
+  moment: {
+    lead: '¡Cada vez falta menos!',
+    units: {
+      days: 'Días',
+      hours: 'Horas',
+      minutes: 'Minutos',
+      seconds: 'Segundos',
+    } satisfies Record<CountdownUnit, string>,
+    photos: {
+      seated: 'assets/images/ximena-seated.jpg',
+      standing: 'assets/images/ximena-standing.jpg',
+    },
+  },
   gifts: WEDDING_INFO.sections.gifts,
   rsvp: {
-    title: 'Confirmación',
-    text: 'Confirma tu asistencia antes del',
-    buttonText: 'Confirmar asistencia',
+    signature: 'Ximena',
+    signatureMark: 'Mis XV',
+    buttonText: 'Confirmar',
     responded: {
       confirmed: {
         kicker: 'Gracias',

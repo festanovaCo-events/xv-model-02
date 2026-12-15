@@ -1,18 +1,18 @@
-<article class="model-rsvp__response" aria-live="polite">
-  <p class="model-rsvp__kicker">{{ content.kicker }}</p>
-  <h2 class="model-rsvp__title">{{ content.title }}</h2>
-  <p class="model-rsvp__text">{{ content.text }}</p>
+<article class="m02-rsvp__response" aria-live="polite">
+  <p class="m02-rsvp__kicker">{{ content.kicker }}</p>
+  <h2 class="m02-rsvp__title">{{ content.title }}</h2>
+  <p class="m02-rsvp__text">{{ content.text }}</p>
   @if (confirmedGuestNames.length > 0) {
-    <div class="model-rsvp__guests-block">
-      <div class="model-rsvp__guests-head">
-        <span class="model-rsvp__guests-count" aria-hidden="true">{{ confirmedGuestNames.length }}</span>
-        <p class="model-rsvp__guests-label">{{ content.guestsLabel }}</p>
+    <div class="m02-rsvp__guests-block">
+      <div class="m02-rsvp__guests-head">
+        <span class="m02-rsvp__guests-count" aria-hidden="true">{{ confirmedGuestNames.length }}</span>
+        <p class="m02-rsvp__guests-label">{{ content.guestsLabel }}</p>
       </div>
-      <ul class="model-rsvp__guests" role="list">
+      <ul class="m02-rsvp__guests" role="list">
         @for (name of confirmedGuestNames; track name; let i = $index) {
-          <li class="model-rsvp__guest">
-            <span class="model-rsvp__guest-index" aria-hidden="true">{{ guestIndex(i + 1) }}</span>
-            <span class="model-rsvp__guest-name">{{ name }}</span>
+          <li class="m02-rsvp__guest">
+            <span class="m02-rsvp__guest-index" aria-hidden="true">{{ guestIndex(i + 1) }}</span>
+            <span class="m02-rsvp__guest-name">{{ name }}</span>
           </li>
         }
       </ul>

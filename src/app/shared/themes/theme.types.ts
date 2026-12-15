@@ -22,12 +22,10 @@ export interface ThemePalette {
 export interface ThemeAssets {
   bannerImage: string;
   music: string;
-  decoration: string;
 }
 
 export interface ThemeAnimations {
   heart: object;
-  heartPulse: object;
   music: object;
 }
 

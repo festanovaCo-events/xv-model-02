@@ -2,14 +2,6 @@ import { WeddingTheme } from './theme.types';
 
 export type ThemeStyleProperties = Record<`--theme-${string}`, string>;
 
-function cssUrl(assetPath: string): string {
-  return `url("${assetPath}")`;
-}
-
-function optionalCssUrl(assetPath: string): string {
-  return assetPath ? cssUrl(assetPath) : 'none';
-}
-
 export function buildThemeStyleProperties(theme: WeddingTheme): ThemeStyleProperties {
   return {
     '--theme-primary': theme.palette.primary,
@@ -28,8 +20,6 @@ export function buildThemeStyleProperties(theme: WeddingTheme): ThemeStyleProper
     '--theme-success': theme.palette.success,
     '--theme-info': theme.palette.info,
     '--theme-border': theme.palette.border,
-    '--theme-banner-image': optionalCssUrl(theme.assets.bannerImage),
-    '--theme-decoration': optionalCssUrl(theme.assets.decoration),
   };
 }
 

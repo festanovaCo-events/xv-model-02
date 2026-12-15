@@ -1,20 +1,38 @@
-<section class="grid gap-6 bg-surface-alt px-6 py-12 md:grid-cols-2">
-  <article class="rounded-2xl border border-theme-border bg-surface p-6">
-    <h2 class="font-cookie text-3xl text-heading">{{ ceremony.title }}</h2>
-    <p class="mt-3 text-theme-text">{{ ceremony.date }}</p>
-    <p class="mt-1 font-semibold text-heading">{{ ceremony.place }}</p>
-    <p class="text-sm text-muted">{{ ceremony.address }}</p>
-    <a class="mt-4 inline-block text-sm font-semibold text-primary" [href]="ceremony.mapsUrl" target="_blank" rel="noopener">
-      Ver mapa
-    </a>
-  </article>
-  <article class="rounded-2xl border border-theme-border bg-surface p-6">
-    <h2 class="font-cookie text-3xl text-heading">{{ party.title }}</h2>
-    <p class="mt-3 text-theme-text">{{ party.date }}</p>
-    <p class="mt-1 font-semibold text-heading">{{ party.place }}</p>
-    <p class="text-sm text-muted">{{ party.address }}</p>
-    <a class="mt-4 inline-block text-sm font-semibold text-primary" [href]="party.mapsUrl" target="_blank" rel="noopener">
-      Ver mapa
-    </a>
-  </article>
+<section class="m02-events">
+  <ol class="m02-timeline">
+    @for (stop of stops; track stop.title) {
+      <li class="m02-timeline__stop">
+        <span class="m02-timeline__icon" aria-hidden="true">
+          <hugeicons-icon
+            [icon]="iconFor(stop.icon)"
+            [size]="26"
+            [strokeWidth]="1.5"
+            color="currentColor"
+          />
+        </span>
+        <div class="m02-timeline__copy">
+          <p class="m02-timeline__time">{{ stop.time }}</p>
+          <p class="m02-timeline__title">{{ stop.title }}</p>
+          @if (stop.place) {
+            <p class="m02-timeline__place">{{ stop.place }}</p>
+          }
+          @if (stop.mapsUrl) {
+            <a class="m02-timeline__map" [href]="stop.mapsUrl" target="_blank" rel="noopener">
+              {{ locationLabel }}
+            </a>
+          }
+        </div>
+      </li>
+    }
+    <li class="m02-timeline__stop">
+      <span class="m02-timeline__icon" aria-hidden="true">
+        <hugeicons-icon [icon]="dressIcon" [size]="26" [strokeWidth]="1.5" color="currentColor" />
+      </span>
+      <div class="m02-timeline__copy">
+        <p class="m02-timeline__title">{{ dressCode.title }}</p>
+        <p class="m02-timeline__time">{{ dressCode.style }}</p>
+        <p class="m02-timeline__note">{{ dressCode.note }}</p>
+      </div>
+    </li>
+  </ol>
 </section>

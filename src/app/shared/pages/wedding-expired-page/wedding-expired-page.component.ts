@@ -3,8 +3,11 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
+import { MODEL_INFO } from '../../../constants/model-info';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
+import { FooterComponent } from '../../components/common/footer/footer.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
+import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
 import { MODEL_IDENTITY } from '../../constants/model-identity';
 import { WEDDING_INFO } from '../../constants/wedding-info';
 import { InvitationStateService } from '../../services/invitation-state.service';
@@ -14,15 +17,16 @@ import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadli
 @Component({
   selector: 'app-wedding-expired-page',
   standalone: true,
-  imports: [CommonModule, ExpiredBannerComponent, InvitationCardComponent],
+  imports: [CommonModule, ExpiredBannerComponent, InvitationCardComponent, FooterComponent],
   templateUrl: './wedding-expired-page.component.html',
   styleUrl: './wedding-expired-page.component.css',
 })
 export class WeddingExpiredPageComponent implements OnInit {
-  readonly coupleName = WEDDING_INFO.couple.fullName;
+  readonly copy = INVITATION_MESSAGES.expired;
+  readonly celebrantName = MODEL_INFO.hero.name;
   readonly deadline = WEDDING_INFO.confirmation.deadlineLabel;
   readonly inviteeName$ = inject(InvitationStateService).hostName$.pipe(
-    map((name) => name?.split(' ')[0] || 'Invitado'),
+    map((name) => name?.split(' ')[0] || INVITATION_MESSAGES.guestFallback),
   );
 
   invitationUrl = '';

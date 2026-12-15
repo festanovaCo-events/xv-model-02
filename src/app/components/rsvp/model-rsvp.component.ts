@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
 import { MODEL_INFO } from '../../constants/model-info';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
@@ -37,8 +36,8 @@ interface RsvpView {
   templateUrl: './model-rsvp.component.html',
 })
 export class ModelRsvpComponent implements OnInit {
-  readonly weddingInfo = WEDDING_INFO;
   readonly info = MODEL_INFO.rsvp;
+  readonly flourish = MODEL_INFO.scene.flourish;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;

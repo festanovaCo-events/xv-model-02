@@ -1,6 +1,41 @@
-<section class="px-6 py-16 text-center bg-surface">
-  <img [src]="info.decoration" alt="" class="mx-auto mb-8 h-3 w-40 object-cover" />
-  <p class="text-sm tracking-[0.2em] uppercase text-muted">{{ info.hero.date }}</p>
-  <h1 class="mt-3 font-cookie text-5xl text-heading md:text-6xl">{{ info.hero.title }}</h1>
-  <p class="mx-auto mt-6 max-w-md whitespace-pre-line text-theme-text">{{ info.hero.quote }}</p>
+<section class="m02-hero">
+  <div class="m02-hero__card">
+    <div class="m02-hero__media">
+      <img class="m02-hero__photo" [src]="hero.portrait" alt="" />
+      <div class="m02-hero__veil" aria-hidden="true"></div>
+      <h1 class="m02-hero__lockup">
+        <span class="m02-hero__name">{{ hero.name }}</span>
+        <span class="m02-hero__mis">{{ hero.script }}</span>
+        <span class="m02-hero__numeral">
+          <span class="m02-hero__bar" aria-hidden="true"></span>
+          {{ hero.numeral }}
+          <span class="m02-hero__bar" aria-hidden="true"></span>
+        </span>
+      </h1>
+      <button
+      type="button"
+      class="m02-hero__play"
+      (click)="toggleMusic()"
+      [attr.aria-label]="playLabel"
+      [attr.aria-pressed]="playing"
+    >
+      <hugeicons-icon
+        [icon]="playIcon"
+        [altIcon]="pauseIcon"
+        [showAlt]="playing"
+        [size]="18"
+        [strokeWidth]="1.75"
+        color="currentColor"
+      />
+    </button>
+    </div>
+    <div class="m02-invite">
+      <p class="m02-invite__blessing">{{ invitation.blessing }}</p>
+      <p class="m02-invite__parents">{{ invitation.parents }}</p>
+      <img class="m02-flourish" [src]="flourish" alt="" />
+      <p class="m02-invite__honor">{{ invitation.honor }}</p>
+      <p class="m02-invite__mark">{{ invitation.mark }}</p>
+      <p class="m02-invite__date">{{ dateLabel }}</p>
+    </div>
+  </div>
 </section>

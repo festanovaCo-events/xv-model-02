@@ -1,5 +1,5 @@
 @if (view$ | async; as view) {
-  <section class="model-rsvp bg-surface px-6 py-12 text-center">
+  <section class="m02-rsvp">
     @if (view.isConfirmed) {
       <app-confirmation-status [invitationData]="view.invitationData" />
     } @else if (view.isDeclined) {
@@ -7,18 +7,12 @@
     } @else if (view.error) {
       <app-error-status />
     } @else {
-      <h2 class="font-cookie text-4xl text-heading">{{ info.title }}</h2>
-      <p class="mx-auto mt-4 max-w-md text-theme-text">
-        {{ info.text }}
-        <strong class="text-heading">{{ weddingInfo.confirmation.deadlineLabel }}</strong>
-      </p>
-      <button
-        type="button"
-        class="mt-6 rounded-full bg-primary px-6 py-3 font-semibold text-white"
-        (click)="openConfirmation()"
-      >
+      <p class="m02-rsvp__name">{{ info.signature }}</p>
+      <p class="m02-rsvp__mark">{{ info.signatureMark }}</p>
+      <button type="button" class="m02-rsvp__confirm" (click)="openConfirmation()">
         {{ info.buttonText }}
       </button>
+      <img class="m02-flourish" [src]="flourish" alt="" />
     }
   </section>
 }

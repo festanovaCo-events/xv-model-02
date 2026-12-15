@@ -29,6 +29,7 @@ const GUEST_STEP_DELAY_MS = 1500;
 export class ContentConfirmationModalComponent implements OnInit {
   @Output() closeModal = new EventEmitter<void>();
 
+  readonly copy = INVITATION_MESSAGES.wizard;
   currentStep: ConfirmationStep = 'confirmation';
   willAttend: boolean | null = null;
   draftName = '';
@@ -81,9 +82,7 @@ export class ContentConfirmationModalComponent implements OnInit {
   }
 
   get partialQuotasMessage(): string {
-    const registered = this.guestList.names.length;
-    const seats = this.guestList.maximumSeats;
-    return `Solo estás registrando ${registered} de ${seats} cupos.`;
+    return this.copy.partialQuotas(this.guestList.names.length, this.guestList.maximumSeats);
   }
 
   onConfirmChange(): void {
