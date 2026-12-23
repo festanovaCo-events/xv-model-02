@@ -28,6 +28,7 @@ export const INVITATION_MESSAGES = {
     companionsLabel: 'Lista de acompañantes',
     maximumLead: 'Máximo',
     companionsUnit: 'acompañantes.',
+    assigned: 'Asignado',
     remove: 'Eliminar',
     send: 'Enviar',
   },
