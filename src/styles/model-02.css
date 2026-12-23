@@ -754,6 +754,26 @@ html:has(.m02-page) {
   line-height: 1.2;
 }
 
+.confirmation-flow__guest-main {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.confirmation-flow__assigned {
+  flex-shrink: 0;
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--theme-surface-alt);
+  color: var(--theme-muted);
+  font-family: var(--m02-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .m02-rsvp__error-hint {
   max-width: 18rem;
   margin: 0.85rem auto 0;

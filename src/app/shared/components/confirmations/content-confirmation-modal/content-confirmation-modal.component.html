@@ -61,12 +61,15 @@
         </div>
 
         <div class="confirmation-flow__list">
-            <p class="confirmation-flow__meta">{{ copy.companionsLabel }} ({{ additionalGuests.length }}/{{ maximumAdditionalGuests }})</p>
-            <p class="confirmation-flow__meta">{{ copy.maximumLead }} {{ maximumAdditionalGuests }} {{ copy.companionsUnit }}</p>
+            <p class="confirmation-flow__meta">{{ copy.companionsLabel }} ({{ names.length }}/{{ maximumSeats }})</p>
+            <p class="confirmation-flow__meta">{{ copy.maximumLead }} {{ maximumSeats }} {{ copy.companionsUnit }}</p>
             <ul class="confirmation-flow__guests">
-                <li *ngFor="let nombre of additionalGuests" class="confirmation-flow__guest">
-                    <p class="confirmation-flow__guest-name">{{ nombre }}</p>
-                    <button type="button" class="confirmation-flow__remove" (click)="deleteName(nombre)">
+                <li *ngFor="let nombre of names" class="confirmation-flow__guest">
+                    <div class="confirmation-flow__guest-main">
+                        <p class="confirmation-flow__guest-name">{{ nombre }}</p>
+                        <span *ngIf="nombre === hostName" class="confirmation-flow__assigned">{{ copy.assigned }}</span>
+                    </div>
+                    <button *ngIf="nombre !== hostName" type="button" class="confirmation-flow__remove" (click)="deleteName(nombre)">
                         {{ copy.remove }}
                     </button>
                 </li>
