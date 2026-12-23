@@ -68,13 +68,15 @@ Estas reglas se aplican en el SPA de invitación Festanova (template o modelo se
 - UI del modelo: `src/app/components/` (hero, events, gifts, rsvp, …).
 - Página: `src/app/pages/model-page/`.
 - Shared: `src/app/shared/` (servicios, dominio, temas, layout, confirmaciones).
-- Copy y datos del modelo: `src/app/constants/m02-info.ts` + `src/app/shared/constants/wedding-info.ts`.
+- Copy y datos del modelo: `src/app/constants/copy/m02.constant.ts`, `src/app/constants/identity/m02.constant.ts` + `src/app/shared/constants/identity/wedding.constant.ts`.
+- Copy compartido: `src/app/shared/constants/copy/`. Rutas: `navigation/`. Tiempos: `timing/`. Iconos de timeline del modelo: `src/app/constants/icons/m02-timeline-icons.constant.ts`.
 - Estilos del modelo: `src/styles/model-02.css` (shell 1280px + breakpoints 768/1024; prefijo `m02-`).
 - Assets: `src/assets/images/` (sin subcarpeta del modelId salvo que el diseño lo exija).
 - No uses `src/app/features/`; esa ruta ya no existe en la plantilla.
 
 ### Reglas concretas
-- Constantes: el tope de cupos sale de `seats_reserved` vía `GuestList`. No uses límites inventados. Textos de UI salen de `MODEL_02_INFO` / `WEDDING_INFO`, no hardcodeados en plantillas.
+- Constantes: el tope de cupos sale de `seats_reserved` vía `GuestList`. No uses límites inventados. Textos de UI salen de `MODEL_02_INFO`, `WEDDING_INFO`, `CONFIRMATION_COPY`, `EXPIRED_INVITATION_COPY` o `INVITATION_MESSAGES`, no hardcodeados en plantillas.
+- Límites: el `.component.ts` exporta la clase del componente. Tipos en `shared/interfaces/`, copy en `constants/`, utilidades en `shared/utils/`. Sin `index.ts` de reexportación.
 - DRY: `hasResponded` es el único criterio de invitación ya respondida. `shouldShowExpiredInvitationPage` es la única regla de expiración. La música de fondo pasa por `BackgroundMusicService`.
 - Responsabilidad única: `M02PageComponent` orquesta carga, expiración y modal. Los componentes de sección solo pintan. El dominio (`GuestList`) no lleva copy de interfaz.
 - Encapsulación: el puerto que ya existe es `INVITATION_API` (HTTP/mock vía `RoutedInvitationApi`). El estado vive en `InvitationStateService`.

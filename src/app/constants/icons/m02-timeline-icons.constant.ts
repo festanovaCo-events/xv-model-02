@@ -5,7 +5,7 @@ import {
   DrinkIcon,
   MusicNote02Icon,
 } from '@hugeicons/core-free-icons';
-import type { TimelineIcon } from '../utils/invitation-timeline';
+import type { TimelineIcon } from '../../shared/utils/invitation-timeline';
 
 const TIMELINE_ICONS: Record<TimelineIcon, IconSvgObject> = {
   church: ChurchIcon,

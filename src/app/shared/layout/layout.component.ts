@@ -19,14 +19,12 @@ import { EntranceLetterComponent } from '../components/common/entrances/entrance
 import { LoaderHeartComponent } from '../components/common/entrances/loader-heart/loader-heart.component';
 import { SplashMusicComponent } from '../components/ui/lottie/splash-music/splash-music.component';
 import { FooterComponent } from '../components/common/footer/footer.component';
-import { EntranceAnimation, WEDDING_INFO } from '../constants/wedding-info';
+import { ENTRANCE_COPY } from '../constants/copy/entrance.constant';
+import { MAX_LOADER_MS, MIN_LOADER_MS, SPLASH_PAUSE_DELAY_MS } from '../constants/timing/ui-timing.constant';
+import { EntranceAnimation, WEDDING_INFO } from '../constants/identity/wedding.constant';
 import { BackgroundMusicService } from '../services/background-music.service';
 import { ModalFlowService } from '../services/modal-flow.service';
 import { ScrollLockService } from '../services/scroll-lock.service';
-
-const MIN_LOADER_MS = 2000;
-const MAX_LOADER_MS = 5000;
-const SPLASH_PAUSE_DELAY_MS = 300;
 
 @Component({
   standalone: true,
@@ -48,6 +46,7 @@ export class LayoutComponent implements OnInit {
   modalDismissed = false;
   showContent = false;
   weddingInfo = WEDDING_INFO;
+  readonly entrance = ENTRANCE_COPY;
 
   get showsHeartLoader(): boolean {
     return this.isLoading && this.usesEntrance('heart');

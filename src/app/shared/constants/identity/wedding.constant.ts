@@ -1,5 +1,5 @@
-import { ACTIVE_THEME } from '../themes/active-theme';
-import { formatBannerDate, formatLongDate } from '../utils/wedding-datetime';
+import { ACTIVE_THEME } from '../../themes/active-theme';
+import { formatBannerDate, formatLongDate } from '../../utils/wedding-datetime';
 
 const HUSBAND_NAME = 'Alex';
 const WIFE_NAME = 'Sam';
@@ -25,10 +25,6 @@ function mapsQuery(place: string): string {
 
 export const WEDDING_INFO = {
   entrance: entranceAnimation(),
-
-  credits: {
-    line: 'Desarrollado por AdCarryStudios 🚀',
-  },
 
   couple: {
     husbandName: HUSBAND_NAME,

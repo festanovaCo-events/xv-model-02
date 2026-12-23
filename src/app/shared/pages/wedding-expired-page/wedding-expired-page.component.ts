@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
-import { MODEL_02_INFO } from '../../../constants/m02-info';
+import { MODEL_02_IDENTITY } from '../../../constants/identity/m02.constant';
 import { ExpiredBannerComponent } from '../../components/expired-banner/expired-banner.component';
 import { FooterComponent } from '../../components/common/footer/footer.component';
 import { InvitationCardComponent } from '../../components/invitation-card/invitation-card.component';
-import { INVITATION_MESSAGES } from '../../constants/invitation-messages';
-import { MODEL_IDENTITY } from '../../constants/model-identity';
-import { WEDDING_INFO } from '../../constants/wedding-info';
+import { APP_ROUTES, INVITATION_PREVIEW_PATH, TOKEN_QUERY_PARAM } from '../../constants/navigation/app-routes.constant';
+import { EXPIRED_INVITATION_COPY } from '../../constants/copy/expired-invitation.constant';
+import { WEDDING_INFO } from '../../constants/identity/wedding.constant';
 import { InvitationStateService } from '../../services/invitation-state.service';
 import { InvitationInfoResponse } from '../../interfaces/invitation.interface';
 import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadline';
@@ -22,11 +22,11 @@ import { shouldShowExpiredInvitationPage } from '../../utils/confirmation-deadli
   styleUrl: './wedding-expired-page.component.css',
 })
 export class WeddingExpiredPageComponent implements OnInit {
-  readonly copy = INVITATION_MESSAGES.expired;
-  readonly celebrantName = MODEL_02_INFO.hero.name;
+  readonly copy = EXPIRED_INVITATION_COPY;
+  readonly celebrantName = MODEL_02_IDENTITY.name;
   readonly deadline = WEDDING_INFO.confirmation.deadlineLabel;
   readonly inviteeName$ = inject(InvitationStateService).hostName$.pipe(
-    map((name) => name?.split(' ')[0] || INVITATION_MESSAGES.guestFallback),
+    map((name) => name?.split(' ')[0] || EXPIRED_INVITATION_COPY.fallbackName),
   );
 
   invitationUrl = '';
@@ -47,7 +47,7 @@ export class WeddingExpiredPageComponent implements OnInit {
       )
       .subscribe((data) => {
         if (!shouldShowExpiredInvitationPage(data.data.invitation.status)) {
-          void this.router.navigate(['/'], {
+          void this.router.navigate([APP_ROUTES.home], {
             queryParamsHandling: 'preserve',
             replaceUrl: true,
           });
@@ -56,7 +56,7 @@ export class WeddingExpiredPageComponent implements OnInit {
 
     this.route.queryParams.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const token =
-        (params['token'] as string | undefined) ??
+        (params[TOKEN_QUERY_PARAM] as string | undefined) ??
         this.invitationStateService.getToken() ??
         undefined;
 
@@ -64,13 +64,8 @@ export class WeddingExpiredPageComponent implements OnInit {
         return;
       }
 
-      this.invitationUrl = this.invitationPublicUrl(token);
+      this.invitationUrl = `${window.location.origin}${INVITATION_PREVIEW_PATH}?${TOKEN_QUERY_PARAM}=${encodeURIComponent(token)}`;
       this.invitationStateService.load(token).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
     });
-  }
-
-  private invitationPublicUrl(token: string): string {
-    const prefix = MODEL_IDENTITY.baseHref === '/' ? '' : MODEL_IDENTITY.baseHref.replace(/\/$/, '');
-    return `${window.location.origin}${prefix}?token=${encodeURIComponent(token)}`;
   }
 }

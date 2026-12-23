@@ -1,16 +1,16 @@
 <div class="entrance-overlay" [@.disabled]="reduceMotion" (click)="onBackdrop()">
   <div class="curtain" [class.is-open]="phase === 'open'">
     <div class="reveal" [class.is-visible]="phase === 'open'">
-      <p class="reveal-kicker">{{ welcome }}</p>
+      <p class="reveal-kicker">{{ copy.kicker }}</p>
       <span class="reveal-rule" aria-hidden="true"></span>
       <p class="reveal-date">{{ dateLabel }}</p>
       <p class="reveal-note" *ngIf="phase === 'open'">{{ hint }}</p>
       <div *ngIf="phase === 'open'" class="actions" @actions>
         <button type="button" class="enter-button" (click)="enter(true)">
-          INGRESAR CON MÚSICA
+          {{ copy.enterWithMusic }}
         </button>
         <button type="button" class="enter-button enter-button--ghost" (click)="enter(false)">
-          INGRESAR SIN MÚSICA
+          {{ copy.enterWithoutMusic }}
         </button>
       </div>
     </div>
@@ -37,14 +37,14 @@
       [class.is-open]="phase === 'open'"
       (animationend)="onNudgeDone()"
       [disabled]="phase !== 'sealed' || !ready"
-      [attr.aria-label]="phase === 'sealed' ? 'Abrir la invitación' : null"
+      [attr.aria-label]="phase === 'sealed' ? copy.openLabel : null"
       (click)="open(); $event.stopPropagation()"
     >
       <img class="crest-frame" src="assets/images/sello-lacre.png" alt="" />
     </button>
 
     <p class="tap" [class.is-gone]="phase === 'open'" [attr.aria-hidden]="phase === 'open'">
-      {{ ready ? 'Toca para abrir' : 'Preparando tu invitación' }}
+      {{ ready ? copy.tapToOpen : copy.preparing }}
     </p>
   </div>
 </div>

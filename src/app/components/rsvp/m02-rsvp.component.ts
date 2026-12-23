@@ -3,25 +3,17 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { combineLatest, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
-import { MODEL_02_INFO } from '../../constants/m02-info';
+import { MODEL_02_ASSETS } from '../../constants/assets/m02.constant';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
+import { MODEL_02_IDENTITY } from '../../constants/identity/m02.constant';
 import { ConfirmationModalHostComponent } from '../../shared/components/confirmations/confirmation-modal-host.component';
 import { ConfirmationStatusComponent } from '../../shared/components/confirmations/confirmation-status/confirmation-status.component';
 import { DeclinedStatusComponent } from '../../shared/components/confirmations/declined-status/declined-status.component';
 import { ErrorStatusComponent } from '../../shared/components/confirmations/error-status/error-status.component';
 import { InvitationStateService } from '../../shared/services/invitation-state.service';
 import { ModalFlowService } from '../../shared/services/modal-flow.service';
-import {
-  InvitationInfoResponse,
-  hasResponded,
-  invitationStatusView,
-} from '../../shared/interfaces/invitation.interface';
-
-interface RsvpView {
-  invitationData: InvitationInfoResponse | null;
-  error: string | null;
-  isConfirmed: boolean;
-  isDeclined: boolean;
-}
+import { hasResponded, invitationStatusView } from '../../shared/interfaces/invitation.interface';
+import type { RsvpView } from '../../shared/interfaces/rsvp-view';
 
 @Component({
   selector: 'app-m02-rsvp',
@@ -37,7 +29,8 @@ interface RsvpView {
 })
 export class M02RsvpComponent implements OnInit {
   readonly info = MODEL_02_INFO.rsvp;
-  readonly flourish = MODEL_02_INFO.scene.flourish;
+  readonly identity = MODEL_02_IDENTITY;
+  readonly assets = MODEL_02_ASSETS;
   readonly view$: Observable<RsvpView>;
 
   isConfirmationModalVisible = false;
