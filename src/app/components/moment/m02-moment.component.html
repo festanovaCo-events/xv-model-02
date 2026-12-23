@@ -1,6 +1,6 @@
 <section class="m02-moment">
-  <img class="m02-flourish" [src]="flourish" alt="" />
-  <img class="m02-moment__photo" [src]="moment.photos.seated" alt="" />
+  <img class="m02-flourish" [src]="assets.flourish" alt="" />
+  <img class="m02-moment__photo" [src]="assets.photos.seated" alt="" />
   <blockquote class="m02-moment__quote">{{ quote }}</blockquote>
   <p class="m02-moment__lead">{{ moment.lead }}</p>
   <div class="m02-count" role="timer" [attr.aria-label]="moment.lead">
@@ -14,5 +14,5 @@
       }
     }
   </div>
-  <img class="m02-moment__photo m02-moment__photo--banner" [src]="moment.photos.standing" alt="" />
+  <img class="m02-moment__photo m02-moment__photo--banner" [src]="assets.photos.standing" alt="" />
 </section>

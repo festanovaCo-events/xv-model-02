@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
 import { PauseIcon, PlayIcon } from '@hugeicons/core-free-icons';
-import { MODEL_02_INFO } from '../../constants/m02-info';
-import { WEDDING_INFO } from '../../shared/constants/wedding-info';
+import { MODEL_02_ASSETS } from '../../constants/assets/m02.constant';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
+import { MODEL_02_IDENTITY } from '../../constants/identity/m02.constant';
+import { WEDDING_INFO } from '../../shared/constants/identity/wedding.constant';
 import { BackgroundMusicService } from '../../shared/services/background-music.service';
 import { formatInvitationDate } from '../../shared/utils/wedding-datetime';
 
@@ -17,7 +19,8 @@ export class M02HeroComponent {
   readonly pauseIcon = PauseIcon;
   readonly hero = MODEL_02_INFO.hero;
   readonly invitation = MODEL_02_INFO.invitation;
-  readonly flourish = MODEL_02_INFO.scene.flourish;
+  readonly identity = MODEL_02_IDENTITY;
+  readonly assets = MODEL_02_ASSETS;
   readonly dateLabel = formatInvitationDate(WEDDING_INFO.dates.weddingDate);
 
   constructor(private readonly music: BackgroundMusicService) {}

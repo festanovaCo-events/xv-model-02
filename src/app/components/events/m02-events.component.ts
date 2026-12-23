@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { MODEL_02_INFO } from '../../constants/m02-info';
-import { DRESS_CODE_ICON, timelineIcon } from '../../shared/constants/timeline-icons';
+import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
+import { DRESS_CODE_ICON, timelineIcon } from '../../constants/icons/m02-timeline-icons.constant';
 import { buildInvitationTimeline } from '../../shared/utils/invitation-timeline';
 
 @Component({

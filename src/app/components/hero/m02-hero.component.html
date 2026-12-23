@@ -1,14 +1,14 @@
 <section class="m02-hero">
   <div class="m02-hero__card">
     <div class="m02-hero__media">
-      <img class="m02-hero__photo" [src]="hero.portrait" alt="" />
+      <img class="m02-hero__photo" [src]="assets.portrait" alt="" />
       <div class="m02-hero__veil" aria-hidden="true"></div>
       <h1 class="m02-hero__lockup">
-        <span class="m02-hero__name">{{ hero.name }}</span>
-        <span class="m02-hero__mis">{{ hero.script }}</span>
+        <span class="m02-hero__name">{{ identity.name }}</span>
+        <span class="m02-hero__mis">{{ identity.script }}</span>
         <span class="m02-hero__numeral">
           <span class="m02-hero__bar" aria-hidden="true"></span>
-          {{ hero.numeral }}
+          {{ identity.numeral }}
           <span class="m02-hero__bar" aria-hidden="true"></span>
         </span>
       </h1>
@@ -31,8 +31,8 @@
     </div>
     <div class="m02-invite">
       <p class="m02-invite__blessing">{{ invitation.blessing }}</p>
-      <p class="m02-invite__parents">{{ invitation.parents }}</p>
-      <img class="m02-flourish" [src]="flourish" alt="" />
+      <p class="m02-invite__parents">{{ identity.parents }}</p>
+      <img class="m02-flourish" [src]="assets.flourish" alt="" />
       <p class="m02-invite__honor">{{ invitation.honor }}</p>
       <p class="m02-invite__mark">{{ invitation.mark }}</p>
       <p class="m02-invite__date">{{ dateLabel }}</p>

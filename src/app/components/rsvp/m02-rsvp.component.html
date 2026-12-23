@@ -7,12 +7,12 @@
     } @else if (view.error) {
       <app-error-status />
     } @else {
-      <p class="m02-rsvp__name">{{ info.signature }}</p>
+      <p class="m02-rsvp__name">{{ identity.name }}</p>
       <p class="m02-rsvp__mark">{{ info.signatureMark }}</p>
       <button type="button" class="m02-rsvp__confirm" (click)="openConfirmation()">
         {{ info.buttonText }}
       </button>
-      <img class="m02-flourish" [src]="flourish" alt="" />
+      <img class="m02-flourish" [src]="assets.flourish" alt="" />
     }
   </section>
 }
