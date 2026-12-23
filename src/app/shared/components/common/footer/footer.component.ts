@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { WEDDING_INFO } from '../../../constants/wedding-info';
+import { SITE_CREDIT } from '../../../constants/copy/site-credit.constant';
 
 @Component({
   selector: 'app-footer',
@@ -9,5 +9,5 @@ import { WEDDING_INFO } from '../../../constants/wedding-info';
   styleUrl: './footer.component.css'
 })
 export class FooterComponent {
-  readonly credit = WEDDING_INFO.credits.line;
+  readonly credit = SITE_CREDIT;
 }

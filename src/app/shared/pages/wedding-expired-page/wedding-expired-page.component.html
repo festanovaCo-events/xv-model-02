@@ -17,9 +17,9 @@
       </h1>
 
       <p class="m02-expired__intro">
-        {{ copy.introLead }}
+        {{ copy.pendingLead }}
         <span class="m02-expired__name">{{ celebrantName }}</span>.
-        {{ copy.introTrail }}
+        {{ copy.pendingTail }}
       </p>
     </header>
 
@@ -35,7 +35,7 @@
           <span>
             {{ copy.placeLead }}
             <strong>{{ copy.placeEmphasis }}</strong>
-            {{ copy.placeTrail }}
+            {{ copy.placeTail }}
           </span>
         </li>
         <li>
@@ -47,7 +47,7 @@
           <span>
             {{ copy.errorLead }}
             <strong>{{ copy.errorEmphasis }}</strong>
-            {{ copy.errorTrail }}
+            {{ copy.errorTail }}
           </span>
         </li>
       </ul>
@@ -56,7 +56,7 @@
     <app-invitation-card [invitationUrl]="invitationUrl" />
 
     <p class="m02-expired__note">
-      {{ copy.footer }}
+      {{ copy.footnote }}
     </p>
   </div>
 </main>
