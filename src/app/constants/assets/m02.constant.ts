@@ -4,7 +4,7 @@ export const MODEL_02_ASSETS = {
   portrait: WEDDING_INFO.assets.bannerImage,
   flourish: 'assets/images/florals/flourish.png',
   photos: {
-    seated: 'assets/images/ximena-seated.jpg',
-    standing: 'assets/images/ximena-standing.jpg',
+    roses: 'assets/images/roses.jpg',
+    peonies: 'assets/images/peonies.jpg',
   },
 } as const;

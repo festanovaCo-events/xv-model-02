@@ -488,7 +488,7 @@ html:has(.m02-page) app-splash-music {
   max-width: none;
   height: clamp(13.6rem, 46cqw, 22rem);
   margin: 1.2rem calc(var(--m02-inline) * -1) 0;
-  object-position: center 35%;
+  object-position: center 65%;
 }
 
 .m02-gifts {
