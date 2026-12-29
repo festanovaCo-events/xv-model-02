@@ -26,10 +26,9 @@ También puedes usar `TEMPLATE_THEME=starter-b npm run build`. Si no pasas tema,
 
 1. Crea `src/app/shared/themes/template-<nombre>.theme.ts` con la paleta completa.
 2. Agrega el nombre al tipo `ThemeName`.
-3. Regístralo en `themes.ts`.
-4. Agrégalo en `THEMES` dentro de `scripts/select-theme.js`.
-5. Agrega su mapa en `THEME_COLOR_MAPS` dentro de `scripts/generate-theme-assets.js`. El hex de origen es el color de los assets base (`#5C4A3A` en el starter).
-6. Agrega un script en `package.json`, por ejemplo `"theme:nuevo": "node scripts/select-theme.js <nombre>"`.
+3. Agrégalo en `THEMES` dentro de `scripts/select-theme.js`.
+4. Agrega su mapa en `THEME_COLOR_MAPS` dentro de `scripts/generate-theme-assets.js`. El hex de origen es el color de los assets base (`#5C4A3A` en el starter).
+5. Agrega un script en `package.json`, por ejemplo `"theme:nuevo": "node scripts/select-theme.js <nombre>"`.
 
 ## Agregar una decoración
 

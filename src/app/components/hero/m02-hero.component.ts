@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { PauseIcon, PlayIcon } from '@hugeicons/core-free-icons';
+import PauseIcon from '@hugeicons/core-free-icons/PauseIcon';
+import PlayIcon from '@hugeicons/core-free-icons/PlayIcon';
 import { MODEL_02_ASSETS } from '../../constants/assets/m02.constant';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 import { MODEL_02_IDENTITY } from '../../constants/identity/m02.constant';

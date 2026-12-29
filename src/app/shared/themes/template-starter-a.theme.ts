@@ -3,7 +3,6 @@ import { WeddingTheme } from './theme.types';
 
 export const TEMPLATE_STARTER_A: WeddingTheme = {
   name: 'starter-a',
-  displayName: 'Starter A',
   palette: {
     primary: '#5C4A3A',
     primaryDark: '#3E3126',
