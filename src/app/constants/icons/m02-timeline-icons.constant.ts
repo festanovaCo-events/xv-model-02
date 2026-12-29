@@ -1,10 +1,8 @@
 import type { IconSvgObject } from '@hugeicons/angular';
-import {
-  ChurchIcon,
-  Dress01Icon,
-  DrinkIcon,
-  MusicNote02Icon,
-} from '@hugeicons/core-free-icons';
+import ChurchIcon from '@hugeicons/core-free-icons/ChurchIcon';
+import Dress01Icon from '@hugeicons/core-free-icons/Dress01Icon';
+import DrinkIcon from '@hugeicons/core-free-icons/DrinkIcon';
+import MusicNote02Icon from '@hugeicons/core-free-icons/MusicNote02Icon';
 import type { TimelineIcon } from '../../shared/utils/invitation-timeline';
 
 const TIMELINE_ICONS: Record<TimelineIcon, IconSvgObject> = {

@@ -31,7 +31,6 @@ export interface ThemeAnimations {
 
 export interface WeddingTheme {
   name: ThemeName;
-  displayName: string;
   palette: ThemePalette;
   assets: ThemeAssets;
   animations: ThemeAnimations;

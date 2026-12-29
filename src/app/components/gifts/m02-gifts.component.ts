@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { HugeiconsIconComponent } from '@hugeicons/angular';
-import { Mail01Icon } from '@hugeicons/core-free-icons';
+import Mail01Icon from '@hugeicons/core-free-icons/Mail01Icon';
 import { MODEL_02_INFO } from '../../constants/copy/m02.constant';
 
 @Component({

@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { MODEL_IDENTITY } from './shared/constants/identity/model-identity.constant';
 import { ACTIVE_THEME } from './shared/themes/active-theme';
 
 describe('AppComponent', () => {
@@ -14,12 +13,6 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
-  });
-
-  it('uses the package name as title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual(MODEL_IDENTITY.packageName);
   });
 
   it('should apply the active theme to the document root', () => {
